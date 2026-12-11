@@ -1,14 +1,5 @@
-const CACHE='solitaer-pb-shell-v5';
-self.addEventListener('install',event=>event.waitUntil((async()=>{
- const cache=await caches.open(CACHE);
- for(const path of ['./','./icon.png','./app.webmanifest','./Solitaer.html']){
- const resp=await fetch(path,{cache:'reload'});if(!resp.ok||resp.redirected)throw Error('Spiel nicht verfügbar');
- await cache.put(path,resp)}
- await self.skipWaiting()
-})()));
-self.addEventListener('activate',ev=>ev.waitUntil(Promise.all([...['v2','v3','v4'].map(v=>caches.delete('solitaer-pb-shell-'+v)),self.clients.claim()])));
-self.addEventListener('fetch',ev=>{
- const url=new URL(ev.request.url);
- if(ev.request.method!=='GET'||url.origin!==self.location.origin)return;
- ev.respondWith(fetch(ev.request).catch(async()=>await caches.match(ev.request)||(ev.request.mode==='navigate'?await caches.match('./'):null)||Response.error()))
-});
+const CACHE='lenas-spieleparadies-01';
+const files=['./','./index.html','./Solitaer.html','./icon.png','./app.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(files.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE&&(k.startsWith('solitaer-pb-shell-')||k.startsWith('lenas-spieleparadies-')))await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./'):null)||Response.error()))});

@@ -1,1 +1,1 @@
-{"name": "Lenas Solitaire", "short_name": "Lenas Solitaire", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#62dc97", "theme_color": "#2f2d2b", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Lenas Spieleparadies", "short_name": "Spieleparadies", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fae3e3", "theme_color": "#591738", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
