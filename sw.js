@@ -1,4 +1,4 @@
-const CACHE='lenas-spieleparadies-02';
+const CACHE='lenas-spieleparadies-03';
 const files=['./','./index.html','./Solitaer.html','./icon.png','./app.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(files.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE&&(k.startsWith('solitaer-pb-shell-')||k.startsWith('lenas-spieleparadies-')))await caches.delete(k);await self.clients.claim()})()));
